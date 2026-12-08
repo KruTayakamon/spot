@@ -400,6 +400,7 @@ button.mbcard{cursor:pointer}.mbcard.own{background:#fff;border-color:var(--gold
 .sdots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.sdot{width:14px;height:14px;border-radius:50%;border:2px solid #9a8c74;background:transparent;padding:0;cursor:pointer}
 .sdot.live{border-radius:3px}.sdot.on{background:var(--gold);border-color:var(--gold)}.scount{font-family:var(--display);min-width:56px;text-align:center}
 #slideov:fullscreen .sbar,#slideov:fullscreen .snav{opacity:.15;transition:opacity .2s}#slideov:fullscreen .sbar:hover,#slideov:fullscreen .snav:hover{opacity:1}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:1.05em;letter-spacing:.08em}
 </style>
 </head>
 <body>
@@ -1248,7 +1249,7 @@ const SFX={
   hello:()=>{tone(587,0,.12,"sine",.1);tone(784,.12,.2,"sine",.1)}};
 
 /* ---------- server calls ---------- */
-const API_URL="https://script.google.com/macros/s/AKfycbyS8DGbaTLeHzrxbHa1gowTBlaEGl33P5c9lxKXzuYJguRIFARwH7xAWhz-9RiwuqGr/exec";
+const API_URL=(()=>{try{const q=new URLSearchParams(location.search).get("s");if(q&&/^AKfy[\w-]{20,120}$/.test(q))return "https://script.google.com/macros/s/"+q+"/exec"}catch(e){}return "https://script.google.com/macros/s/AKfycbyS8DGbaTLeHzrxbHa1gowTBlaEGl33P5c9lxKXzuYJguRIFARwH7xAWhz-9RiwuqGr/exec"})();
 function gsr(fn,args){if(typeof google==="undefined"||!google.script)return Promise.reject("Cannot connect to the server. Check the internet and try again. (เชื่อมต่อเซิร์ฟเวอร์ไม่ได้)");return new Promise((res,rej)=>{google.script.run.withSuccessHandler(res).withFailureHandler(e=>rej(e&&e.message?e.message:String(e)))[fn](...args)})}
 let useFetch=true;
 function call(fn,...args){
@@ -2611,7 +2612,7 @@ function renderClassT(){
   const fixT=`<div class="tablewrap"><table><thead><tr><th>รหัส</th><th>จุดที่ยังต้องซ่อม (ถูกครั้งแรกต่ำกว่า 80%)</th><th>ซ่อมผ่าน</th><th>บัตรเป้าหมายคาบ ${cur} (เป้าตั้งเมื่อคาบก่อน)</th></tr></thead><tbody>${CR.players.map(pl=>{const st=Object.assign(blankState(),pl.state||{}),C=CLS(st),w=weakInds(st,cur),g=(C.d[cur]||{});
     return `<tr><td>${esc(pl.id)}</td><td>${w.length?w.slice(0,3).map(x=>`${keyLabel(x.k)} ${Math.round(100*x.acc)}%`).join("<br>"):'<span class="note">ไม่มี</span>'}</td><td>${C.fixPass||0} ครั้ง</td><td>${g.goal?`เป้า ${g.goal.t}/5`:"ยังไม่ตั้ง"}${g.exit?` · ได้ ${g.exit.ok}/${g.exit.n} ${g.goal?(g.exit.ok>=g.goal.t?"(ถึงเป้า)":"(ไม่ถึงเป้า)"):""}`:""}${g.self&&g.self.feel?" · รู้สึก "+esc(g.self.feel):""}${g.self&&g.self.nextT?` · เป้าคาบหน้า ${g.self.nextT}/5`:""}</td></tr>`}).join("")}</tbody></table></div>`;
   app.innerHTML=`<div class="col pop">
-   <div class="row" style="justify-content:space-between"><h2>หน้าครู Spot & Fix <small class="note">ฉบับที่ ${VER}</small></h2><div class="row"><a class="link" href="${esc(CR.url)}" target="_blank" rel="noopener">เปิด Google Sheet</a><button class="btn sm" onclick="testerPlay()">ทดลองเป็นนักเรียน (ไม่บันทึก)</button><button class="link" onclick="classTeacher()">รีเฟรช</button><button class="link" onclick="teacher(true)">หน้าครูแบบเดิม</button><button class="link" onclick="TPIN='';home()">ออก</button></div></div>
+   <div class="row" style="justify-content:space-between"><h2>หน้าครู Spot & Fix <small class="note">ฉบับที่ ${VER}</small></h2><div class="row"><a class="link" href="${esc(CR.url)}" target="_blank" rel="noopener">เปิด Google Sheet</a><button class="btn sm gold" onclick="rosterUI()">จัดการรหัสนักเรียน</button><button class="btn sm" onclick="testerPlay()">ทดลองเป็นนักเรียน (ไม่บันทึก)</button><button class="link" onclick="classTeacher()">รีเฟรช</button><button class="link" onclick="teacher(true)">หน้าครูแบบเดิม</button><button class="link" onclick="TPIN='';home()">ออก</button></div></div>
    <div class="card col" style="gap:10px"><b>ควบคุมคาบเรียน</b>
      <div class="row"><label for="cper">คาบที่กำลังเรียน</label><select id="cper" onchange="setClassT({cur_period:+this.value})">${PERIODS.map(x=>`<option value="${x.n}" ${x.n===cur?"selected":""}>คาบที่ ${x.n} ${esc(x.title)}</option>`).join("")}</select>
        <button class="btn sm ${CFG.exit_open?"blue":"gold"}" onclick="setClassT({exit_open:${!CFG.exit_open}})">${CFG.exit_open?"ปิดแบบทดสอบท้ายคาบ":"เปิดแบบทดสอบท้ายคาบ (ขั้น T)"}</button>
@@ -2658,6 +2659,61 @@ function spotCards(){
   const wdw=window.open("","_blank");if(!wdw){alertBox("เบราว์เซอร์บล็อกหน้าต่างใหม่ อนุญาตป๊อปอัปก่อน");return}
   wdw.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>บัตรจุดผิดรายคน คาบที่ ${cur}</title><style>body{font-family:Sarabun,"TH SarabunPSK",sans-serif;margin:12mm;font-size:15pt}h1{font-size:18pt;margin:0 0 8px}.g{display:grid;grid-template-columns:1fr 1fr;gap:8mm}.sc{border:2px dashed #888;border-radius:10px;padding:8px 12px;break-inside:avoid}.h{display:flex;justify-content:space-between;font-size:17pt}ul{margin:4px 0 8px;padding-left:20px}.ex{margin-top:6px}@media print{button{display:none}}</style></head><body><h1>บัตรจุดผิดรายคน · คาบที่ ${cur} ${x?esc(x.title):""}</h1><button onclick="print()">พิมพ์</button><div class="g">${cards}</div></body></html>`);
   wdw.document.close();
+}
+
+/* ---------------- จัดการรหัสนักเรียน (ฉบับที่ 2.1) ---------------- */
+let ROS=null;
+async function rosterUI(){
+  cmodal(`<div class="tbody col"><h2>จัดการรหัสนักเรียน</h2><p class="note">กำลังโหลด…</p></div>`,880);
+  try{ROS=await call("rosterList",TPIN);rosterRender()}catch(e){rosterRender(String(e))}
+}
+function rosterRender(msg){
+  const L=ROS?ROS.players:[],yr=(new Date().getFullYear()+543)%100;
+  const rows=L.map(p=>`<tr><td><b>${esc(p.id)}</b></td><td>${esc(p.name)}</td><td class="mono">${esc(p.pin)}</td><td>${p.played?"เล่นแล้ว":'<span class="note">ยังไม่เข้า</span>'}</td>
+    <td class="row" style="gap:4px;flex-wrap:nowrap"><button class="btn sm ghost" onclick="rosterDo('${esc(p.id)}','pin')">สุ่ม PIN ใหม่</button><button class="btn sm ghost" onclick="rosterDo('${esc(p.id)}','del')">ลบ</button></td></tr>`).join("");
+  cmodal(`<div class="tbody col" style="gap:12px"><h2>จัดการรหัสนักเรียน <small class="note">${L.length} คน</small></h2>
+   ${msg?`<div class="msg no">${esc(msg)}</div>`:""}
+   <div class="tablewrap" style="max-height:38vh;overflow:auto">${L.length?`<table><thead><tr><th>รหัส (Username)</th><th>ชื่อในเกม</th><th>PIN</th><th>สถานะ</th><th></th></tr></thead><tbody>${rows}</tbody></table>`:'<p class="note">ยังไม่มีรหัสนักเรียน สร้างชุดใหม่ด้านล่าง</p>'}</div>
+   <div class="row"><button class="btn sm" onclick="rosterPrint()" ${L.length?"":"disabled"}>พิมพ์บัตรรหัส (ตัดแจกนักเรียน)</button></div>
+   <div class="card col" style="gap:8px"><b>สร้างรหัสชุดใหม่</b>
+     <div class="row" style="align-items:flex-end">
+      <label class="col">ขึ้นต้นด้วย<input id="rpre" value="${yr}-" maxlength="12" style="width:110px"></label>
+      <label class="col">เริ่มเลขที่<input id="rfrom" type="number" min="1" value="1" style="width:80px"></label>
+      <label class="col">จำนวน (คน)<input id="rcnt" type="number" min="1" max="60" value="5" style="width:80px"></label>
+      <button class="btn sm gold" onclick="rosterAddDo()">สร้าง</button></div>
+     <span class="note" id="rprev"></span>
+     <span class="note">ตัวอย่าง: ปีการศึกษาใหม่ใช้ ${yr+1}- · โรงเรียนอื่นที่มาทดลองใช้ตัวย่อโรงเรียน เช่น NK- · PIN สุ่ม 4 หลักให้อัตโนมัติ นักเรียนตั้งชื่อในเกมเองตอนเข้าครั้งแรก</span></div>
+   <div class="card col" style="gap:8px"><b>เริ่มปีการศึกษาใหม่ / ห้องใหม่</b>
+     <span class="note">ย้ายรหัสนักเรียน ความก้าวหน้า บันทึกคำตอบ และบัตรเป้าหมายของชุดเดิมออก แล้วตั้งคาบกลับเป็นคาบที่ 0 · คลังข้อสอบ คาบเรียน ข้อท้ายคาบ และ PIN ครูไม่เปลี่ยน · ดาวน์โหลด CSV ก่อนกดทุกครั้ง</span>
+     <label class="row" style="gap:6px"><input type="checkbox" id="rkeep" checked> เก็บสำเนาข้อมูลเดิมไว้ในชีต (แท็บชื่อ "เก็บ วันที่ ...")</label>
+     <div class="row"><input id="rword" placeholder="พิมพ์ เริ่มใหม่ เพื่อยืนยัน" style="width:220px"><button class="btn sm" onclick="rosterNewYearDo()">ล้างชุดเดิม</button></div>
+     ${ROS&&ROS.archives&&ROS.archives.length?`<span class="note">แท็บที่เก็บไว้แล้ว: ${ROS.archives.map(esc).join(" · ")}</span>`:""}</div>
+   <div class="row"><button class="btn" onclick="closeModal();classTeacher()">ปิด</button></div></div>`,880);
+  const pv=()=>{const p=$("#rpre").value.trim().toUpperCase(),f=+$("#rfrom").value||1,n=+$("#rcnt").value||0;$("#rprev").textContent=n>0?`จะได้รหัส ${p}${String(f).padStart(2,"0")} ถึง ${p}${String(f+n-1).padStart(2,"0")}`:""};
+  ["#rpre","#rfrom","#rcnt"].forEach(s=>$(s).addEventListener("input",pv));pv();
+}
+async function rosterAddDo(){
+  const o={prefix:$("#rpre").value.trim().toUpperCase(),from:+$("#rfrom").value||1,count:+$("#rcnt").value||0,digits:2};
+  try{ROS=await call("rosterAdd",TPIN,o);rosterRender();refreshPlayers()}catch(e){rosterRender(String(e))}
+}
+async function rosterDo(id,act){
+  if(act==="del"&&!rosterConfirm(id))return;
+  try{ROS=await call("rosterEdit",TPIN,id,act);rosterRender();refreshPlayers()}catch(e){rosterRender(String(e))}
+}
+/* ยืนยันการลบแบบกดสองครั้ง (ไม่ใช้ confirm ของเบราว์เซอร์) */
+let RDEL="";function rosterConfirm(id){if(RDEL===id){RDEL="";return true}RDEL=id;alertBox("กด ลบ ที่รหัส "+id+" อีกครั้งเพื่อยืนยัน (ความก้าวหน้าของคนนี้จะหายไป)");setTimeout(()=>{if(RDEL===id)RDEL=""},6000);return false}
+async function rosterNewYearDo(){
+  const w=$("#rword").value.trim();if(w!=="เริ่มใหม่"){rosterRender("พิมพ์คำว่า เริ่มใหม่ ในช่องก่อนกด");return}
+  try{const r=await call("rosterNewYear",TPIN,w,$("#rkeep").checked);ROS=r.list;CFG.cur_period=0;CFG.exit_open=false;CFG.free_play=false;
+    rosterRender((r.done.length?"ล้างแล้ว: "+r.done.join(" · "):"ไม่มีข้อมูลเดิมให้ล้าง")+(r.kept?" (เก็บสำเนาไว้ในแท็บ เก็บ "+r.tag+")":" (ไม่เก็บสำเนา)")+" · สร้างรหัสชุดใหม่ได้เลย");refreshPlayers()}catch(e){rosterRender(String(e))}
+}
+async function refreshPlayers(){try{const d=await call("getBootstrap");PLAYERS=d.players;BOARD=d.board||[]}catch(e){}}
+function rosterPrint(){
+  const L=(ROS&&ROS.players)||[],url=location.origin+location.pathname+location.search;
+  const cards=L.map(p=>`<div class="c"><div class="t">Spot &amp; Fix</div><div>Username: <b>${esc(p.id)}</b></div><div>Password: <b>${esc(p.pin)}</b></div><div class="u">${esc(url)}</div></div>`).join("");
+  const w=window.open("","_blank");if(!w){alertBox("เบราว์เซอร์บล็อกหน้าต่างใหม่ อนุญาตป๊อปอัปก่อน");return}
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>บัตรรหัสนักเรียน Spot & Fix</title><style>body{font-family:Sarabun,"TH SarabunPSK",sans-serif;margin:10mm;font-size:16pt}.g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm}.c{border:2px dashed #888;border-radius:10px;padding:8px 10px;break-inside:avoid}.t{font-weight:700;color:#2f6db3}.u{font-size:10pt;color:#555;word-break:break-all;margin-top:4px}@media print{button{display:none}}</style></head><body><button onclick="print()">พิมพ์</button><div class="g">${cards}</div></body></html>`);
+  w.document.close();
 }
 
 /* ================= ฉบับที่ 2: ระบบรางวัลผูกกับการเรียน + หมู่บ้านของฉัน ================= */
