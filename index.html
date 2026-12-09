@@ -401,6 +401,95 @@ button.mbcard{cursor:pointer}.mbcard.own{background:#fff;border-color:var(--gold
 .sdot.live{border-radius:3px}.sdot.on{background:var(--gold);border-color:var(--gold)}.scount{font-family:var(--display);min-width:56px;text-align:center}
 #slideov:fullscreen .sbar,#slideov:fullscreen .snav{opacity:.15;transition:opacity .2s}#slideov:fullscreen .sbar:hover,#slideov:fullscreen .snav:hover{opacity:1}
 .mono{font-family:ui-monospace,Consolas,monospace;font-size:1.05em;letter-spacing:.08em}
+/* ===== สไลด์ HTML แผนที่ 1 (ผืน 1280×720) ===== */
+.hsw{position:relative;flex:none;border-radius:10px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.hs{position:absolute;left:0;top:0;width:1280px;height:720px;transform:scale(var(--k,1));transform-origin:0 0;background:linear-gradient(180deg,#E7F5FF 0%,#FFF6E0 62%,#FCEBC2 100%);color:var(--ink);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden}
+.hs::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-40px;height:110px;background:radial-gradient(60px 26px at 60px 26px,#BFE3F7 98%,transparent) repeat-x;background-size:120px 60px;opacity:.55;pointer-events:none}
+.hs.st-S{--sc:#2B6CB0}.hs.st-P{--sc:#C8553D}.hs.st-O{--sc:#5E9A2C}.hs.st-T{--sc:#C98F00}.hs.st-x{--sc:#C98F00}
+.hhead{display:flex;align-items:center;gap:16px;padding:22px 40px 6px;z-index:1}
+.hchip{width:62px;height:62px;border-radius:18px;background:var(--sc);color:#fff;font:600 40px/62px var(--display);text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.hstage{font:600 34px var(--display);color:var(--sc)}.hplan{margin-left:auto;font:500 20px var(--display);color:var(--muted);background:#fff;border:2px solid var(--line);padding:6px 16px;border-radius:999px}
+.hbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:18px;padding:10px 48px 40px;z-index:1}
+.hbody.two{flex-direction:row;align-items:stretch;padding-top:44px}
+.hcard{background:#fff;border:3px solid var(--line);border-radius:26px;padding:26px 32px;box-shadow:0 8px 0 #F2DDA6}
+.hcard h2,.hcard h3{font-family:var(--display);margin:0 0 12px}.hcard h2{font-size:46px;color:#2B6CB0}.hcard h3{font-size:30px;color:var(--wood)}
+.hcard.ind{flex:1;font-size:24px;line-height:1.55}.hcard.ind p{margin:0 0 14px}.hcard.can{flex:1.3}
+.hcheck{list-style:none;padding:0;margin:0;font-size:32px;line-height:1.35}.hcheck li{padding:12px 0 12px 58px;position:relative;border-bottom:2px dashed var(--line)}.hcheck li:last-child{border:0}
+.hcheck li::before{content:"✓";position:absolute;left:0;top:12px;width:42px;height:42px;border-radius:12px;background:var(--rice);color:#fff;font:600 28px/42px var(--display);text-align:center}
+.htitle{position:relative;flex:1;display:flex;align-items:center;padding:0 60px;background:linear-gradient(180deg,#BDE4FF 0%,#E8F6FF 45%,#FFF6E0 75%)}
+.hsun{position:absolute;right:120px;top:40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#FFE27A 55%,rgba(255,226,122,0) 70%)}
+.hwave{position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(180deg,#8FD0F0,#5DB2E0)}
+.ht-l{flex:1;z-index:1;margin-top:-90px}.hkicker{font:500 24px var(--display);color:#2B6CB0;background:#fff;border-radius:999px;padding:8px 20px;box-shadow:0 4px 0 #CFE6F7}
+.ht-l h1{font:600 96px/1.05 var(--display);margin:24px 0 10px;color:var(--ink);text-shadow:0 5px 0 #F2DDA6}.hmotto{font:600 42px var(--display);color:var(--brick);margin:0}
+.ht-r{z-index:1;display:flex;flex-direction:column;align-items:center;margin-top:-80px}
+.hcrew{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:34px;z-index:2}
+.hbub{position:relative;background:#fff;border:4px solid var(--ink);border-radius:28px;padding:14px 26px;font:600 40px var(--display);box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.hbub.big{font-size:38px;margin-bottom:8px}.hbub::after{content:"";position:absolute;left:50%;bottom:-20px;margin-left:-14px;border:14px solid transparent;border-top-color:var(--ink)}
+.scene{flex-direction:row;align-items:center;justify-content:space-between}
+.hactor{display:flex;flex-direction:column-reverse;align-items:center;gap:18px}.hactor .hbub::after{bottom:-20px}
+.hq{flex:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}.hq h1{font:600 70px/1.1 var(--display);margin:0;color:#2B6CB0}.hth{font-size:28px;margin:0;color:var(--muted)}
+.hans,.hmodel{opacity:0;transform:scale(.6);transition:.35s cubic-bezier(.3,1.6,.5,1)}.hans.on,.hmodel.on{opacity:1;transform:none}
+.hbtn{font:600 28px var(--display);background:var(--gold);color:#fff;border:0;border-radius:18px;padding:14px 30px;box-shadow:0 6px 0 var(--gold2);cursor:pointer}
+.hbtn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--gold2)}.hbtn.used,.hbtn:disabled{opacity:.45;cursor:default}
+.hbtn.ghost{background:#fff;color:var(--ink);border:3px solid var(--line);box-shadow:0 6px 0 var(--line)}
+.hh2{font:600 40px var(--display);margin:6px 0 0;color:var(--ink)}.hh2 small{display:block;font:400 22px var(--body);color:var(--muted)}
+.hclocks{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:stretch}
+.hclock{position:relative;border:0;border-radius:30px;background:linear-gradient(180deg,var(--sky),var(--sky2));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 8px 0 rgba(0,0,0,.12);font-family:var(--display);color:var(--ink);transition:transform .2s}
+.hclock:hover{transform:translateY(-4px)}.hic{position:absolute;top:14px;right:20px;font-size:42px}
+.htm{font-size:46px;background:#fff;border-radius:14px;padding:0 16px}.hword{font-size:44px;font-weight:600;opacity:0;transform:translateY(10px);transition:.3s}.hgreet{font-size:22px;opacity:0;transition:.3s .15s}
+.hclock.on .hword,.hclock.on .hgreet{opacity:1;transform:none}.hclock:nth-child(4){color:#fff}.hclock:nth-child(4) .htm{color:var(--ink)}
+.hsits{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.hsit{position:relative;background:#fff;border:3px solid var(--line);border-radius:28px;padding:30px 34px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;box-shadow:0 8px 0 #F2DDA6}
+.hsit p{font:500 38px/1.25 var(--display);margin:0}.hsit h3{font:600 32px var(--display);color:var(--sc);margin:4px 0}.hico{font-size:74px}
+.hno{position:absolute;top:-16px;left:-16px;width:52px;height:52px;border-radius:50%;background:var(--sc);color:#fff;font:600 30px/52px var(--display);text-align:center}
+.hmodel{margin-top:auto;background:var(--good-soft);border:3px solid var(--rice);border-radius:18px;padding:10px 22px;font:600 34px var(--display);color:var(--rice2)}
+.hrow{display:flex;align-items:center;gap:20px;justify-content:center;flex-wrap:wrap}
+.htimer{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--line);border-radius:20px;padding:8px 14px}
+.htimer .tl{font:600 24px var(--display);color:var(--muted)}.htimer button{font:600 22px var(--display);border:0;border-radius:12px;background:#E7F5FF;color:#2B6CB0;padding:8px 14px;cursor:pointer}
+.htimer .tt2{min-width:96px;font:600 40px var(--display);color:var(--sc);text-align:center}.htimer.run .tt2{animation:hpulse 1s infinite}.htimer.end .tt2{color:var(--brick);font-size:28px}
+@keyframes hpulse{50%{transform:scale(1.12)}}
+.hwhich{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.hwq{position:relative;background:#fff;border:3px solid var(--line);border-radius:28px;padding:28px 30px 18px;display:flex;flex-direction:column;gap:16px;box-shadow:0 8px 0 #F2DDA6}
+.hwqq{font:500 34px/1.25 var(--display);min-height:86px}.hopts{display:flex;flex-direction:column;gap:14px}
+.hopt{position:relative;text-align:left;font:500 34px var(--display);color:var(--ink);background:#FFF9EC;border:3px solid var(--line);border-radius:18px;padding:14px 70px 14px 22px;cursor:pointer}
+.hopt.pick{border-color:#2B6CB0;background:#E7F5FF}.hopt em{position:absolute;right:18px;top:50%;transform:translateY(-50%) scale(0);font:normal 600 40px var(--display);transition:.3s}
+.hs.checked .hopt.ok{background:var(--good-soft);border-color:var(--rice)}.hs.checked .hopt.ok em{color:var(--rice2);transform:translateY(-50%) scale(1)}
+.hs.checked .hopt.no{background:var(--bad-soft);border-color:#E9A898;opacity:.75}.hs.checked .hopt.no em{color:var(--brick);transform:translateY(-50%) scale(1)}
+.hwhy{margin:auto 0 0;font:500 24px var(--display);color:var(--rice2);opacity:0;transition:.3s}.hs.checked .hwhy{opacity:1}
+.hask{font:600 34px var(--display);color:var(--sc)}
+.hlead{font:500 32px var(--display);margin:0;text-align:center}
+.hgroups{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;flex:1}
+.hgrp{background:#fff;border:4px dashed var(--gc);border-radius:24px;display:flex;flex-direction:column;align-items:center;padding:16px;gap:8px}
+.hgrp span{font-size:56px}.hgrp b{font:600 30px var(--display);color:var(--gc)}.hgrp i{width:80%;height:34px;border-radius:10px;background:repeating-linear-gradient(90deg,#F4ECD8 0 12px,#fff 12px 18px)}
+.hrule{background:#FFFBEA;border:3px solid var(--gold);border-radius:22px;padding:16px 28px;font:500 36px/1.6 var(--display);text-align:center}
+.hrule u{display:inline-block;width:210px;border-bottom:4px dotted var(--ink);text-decoration:none;margin:0 6px}
+.hpat{width:100%;border-collapse:separate;border-spacing:0 12px;font:500 28px/1.3 var(--display)}
+.hpat th{font:600 30px var(--display);color:#fff;background:var(--sc);padding:12px 18px;text-align:left}.hpat th:first-child{border-radius:16px 0 0 16px}.hpat th:last-child{border-radius:0 16px 16px 0}
+.hpat td{background:#fff;padding:14px 18px;border-top:3px solid var(--line);border-bottom:3px solid var(--line)}.hpat td:first-child{border-left:3px solid var(--line);border-radius:16px 0 0 16px;font-weight:600}.hpat td:last-child{border-right:3px solid var(--line);border-radius:0 16px 16px 0}
+.hpat td span{margin-right:10px}.prow{opacity:.08;transition:.4s}.prow.on{opacity:1}
+.hnote{font:500 22px var(--display);color:var(--muted);margin:0;text-align:center}
+.hsteps{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;align-items:stretch;padding-top:16px}
+.hstep{position:relative;background:#fff;border:3px solid var(--line);border-radius:28px;padding:44px 22px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;box-shadow:0 8px 0 #F2DDA6;animation:hin .45s calc(var(--n)*.12s) both}
+.hstep p{font:500 31px/1.3 var(--display);margin:0}.hsi{font-size:78px}
+.hsn{position:absolute;top:-24px;width:60px;height:60px;border-radius:50%;background:var(--sc);color:#fff;font:600 34px/60px var(--display)}
+@keyframes hin{from{opacity:0;transform:translateY(24px)}}
+.hpcards{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.hpc{background:#fff;border:3px solid var(--line);border-radius:24px;padding:16px 22px;display:flex;align-items:center;gap:16px;box-shadow:0 6px 0 #F2DDA6;transition:.15s}
+.hpc span{font-size:54px}.hpc p{font:500 27px/1.3 var(--display);margin:0}
+.hpc.hl{border-color:var(--gold);background:#FFF7D6;transform:scale(1.04)}.hpc.dim{opacity:.3}.hpc.pick{border-color:var(--sc);background:#FFF7D6;transform:scale(1.08);box-shadow:0 10px 0 var(--gold)}
+.hmotto2{font:600 30px var(--display);color:var(--sc)}
+.hdone{position:relative;flex:1;display:flex;align-items:center;gap:40px;padding:0 80px;background:radial-gradient(circle at 30% 40%,#FFF3C4,#FFF6E0 60%)}
+.hd-r h1{font:600 110px/1 var(--display);margin:0;color:var(--brick);text-shadow:0 6px 0 #F2DDA6}.hsee{font:500 40px var(--display);margin:6px 0 22px}
+.hbig{font:600 36px var(--display);color:#2B6CB0;margin:0}.hnext{font:500 32px var(--display);margin:22px 0 0}
+.hconf{position:absolute;inset:0;pointer-events:none;overflow:hidden}.hconf i{position:absolute;top:-20px;left:var(--x);width:14px;height:22px;background:var(--c);border-radius:3px;animation:hfall 3.2s var(--d) linear infinite}
+@keyframes hfall{to{transform:translateY(780px) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.hconf i,.hstep,.htimer.run .tt2{animation:none}}
+.hs{overflow:clip}.hsw{overflow:clip}
+.hclock{padding:16px 10px}.hclock svg{width:128px;height:128px}.htm{font-size:40px}.hword{font-size:40px}
+.hlead{font-size:28px}.hgrp{padding:12px}.hgrp span{font-size:46px}.hrule{font-size:32px;padding:10px 24px}.hsort-gap{gap:14px}
+.hpat{font-size:25px;border-spacing:0 8px}.hpat td{padding:10px 16px}.hpat th{padding:10px 16px}
+.hsteps{align-items:center}.hstep{min-height:340px;justify-content:center}
+#slideov .lslide{background:linear-gradient(180deg,#E7F5FF 0%,#FFF6E0 62%,#FCEBC2 100%);border-radius:10px}
 </style>
 </head>
 <body>
@@ -2871,26 +2960,24 @@ function dressSVG(k,w=150){
    ปุ่ม: ← → เลื่อน · F เต็มจอ · N บันทึกครู · Esc ออก */
 const LESSON_SLIDES={
  1:[
-  {c:1,st:"",t:"Greetings & Polite Replies",n:"เปิดคาบ ทักทายนักเรียน \"Good morning, class!\" ก่อนเปิดสไลด์ถัดไป"},
-  {c:2,st:"",t:"Today's Goals",n:"อ่านตัวชี้วัด ต 1.2 ป.6/1 และ ต 2.1 ป.6/1 ให้นักเรียนฟัง แล้วอ่าน Today I can... พร้อมกัน"},
+  {h:"title",st:"",t:"Greetings & Polite Replies",n:"เปิดคาบ ทักทายนักเรียน \"Good morning, class!\" รอให้นักเรียนทักกลับ แล้วไปสไลด์ถัดไป"},
+  {h:"goals",st:"",t:"Today's Goals",n:"อ่านตัวชี้วัด ต 1.2 ป.6/1 และ ต 2.1 ป.6/1 ให้นักเรียนฟัง แล้วอ่าน Today I can... พร้อมกัน"},
   {live:"goal",st:"",t:"Our Goal Today",n:"ให้นักเรียนดูเป้าหมายที่ตั้งไว้ในคาบ 0 (ไม่แสดงรายชื่อ) ถามว่า \"What is your goal today?\""},
-  {c:3,st:"S",t:"See the Situation",n:"S ข้อ 1: ทักทาย ทำปากกาหล่นจริงใกล้นักเรียน เมื่อนักเรียนเก็บให้ พูด \"Thank you!\" แล้วถาม \"What do you say now?\" รอให้ตอบ \"You're welcome.\""},
-  {c:4,st:"S",t:"Time Words",n:"S ข้อ 2: ชี้ภาพนาฬิกาทีละภาพ นักเรียนพูดคำบอกเวลา แล้วถามกลับ \"8 o'clock. Morning or evening?\""},
+  {h:"thanks",st:"S",t:"See the Situation",n:"S ข้อ 1: ทำปากกาหล่นจริงใกล้นักเรียน เมื่อนักเรียนเก็บให้ พูด \"Thank you!\" แล้วถาม \"What do you say now?\" รอให้นักเรียนตอบเองก่อน จึงกดปุ่มเฉลย"},
+  {h:"time",st:"S",t:"Time Words",n:"S ข้อ 2: ชี้ภาพนาฬิกาทีละภาพ ให้นักเรียนพูดคำบอกเวลาก่อน แล้วจึงกดภาพเพื่อเปิดคำและฟังเสียง ถามกลับ \"8 o'clock. Morning or evening?\""},
   {live:"words",st:"S",t:"Word Warm-up",n:"S ข้อ 2: กดบัตรทีละคำให้เกมอ่านออกเสียง นักเรียนพูดตาม 9 คำ"},
-  {c:5,st:"S",t:"What do you say?",n:"S ข้อ 3–4: ถามทีละคน บันทึกว่าใครยังตอบไม่ได้ เพื่อจับคู่ในขั้น P"},
+  {h:"say",st:"S",t:"What do you say?",n:"S ข้อ 3–4: ถามทีละคน กดปุ่มคิด 5 วินาทีก่อนให้ตอบ บันทึกว่าใครยังตอบไม่ได้ เพื่อจับคู่ในขั้น P · เฉลยหลังทุกคนตอบแล้ว"},
   {live:"spots",st:"P",t:"Class Spots",n:"P ข้อ 1: บอกจุดผิดอันดับ 1 ของห้องโดยไม่ระบุชื่อ ถ้ายังไม่มีข้อมูลในเกม ใช้ผลสอบก่อนเรียนแทน"},
-  {c:6,st:"P",t:"Which one is right? (1–2)",n:"P ข้อ 2: ถาม \"Which one is right? Why?\" ให้นักเรียนอธิบายก่อน ยังไม่เฉลย"},
-  {c:7,st:"P",t:"Check (1–2)",n:"P ข้อ 2: เฉลยหลังนักเรียนให้เหตุผลแล้ว"},
-  {c:8,st:"P",t:"Which one is right? (3–4)",n:"P ข้อ 2: ถาม \"Which one is right? Why?\""},
-  {c:9,st:"P",t:"Check (3–4)",n:"P ข้อ 2: เฉลยหลังนักเรียนให้เหตุผลแล้ว"},
-  {c:10,st:"P",t:"Sort and Find the Rule",n:"P ข้อ 3–4: แจกใบ Pattern Spotlight และบัตรสถานการณ์ 8 ใบ ให้คู่จัดกลุ่มและเขียนกฎเอง แล้วอ่านให้เพื่อนฟัง"},
-  {c:11,st:"P",t:"Pattern Card",n:"P ข้อ 5: เปิดสไลด์นี้หลังนักเรียนอ่านกฎของตนแล้วเท่านั้น ให้นักเรียนเทียบกับกฎของตน"},
-  {c:12,st:"P",t:"My Spot",act:"spotcards",n:"P ข้อ 6: กดปุ่มพิมพ์บัตรจุดผิดรายคน (ด้านบน) แจกบัตร ให้วงจุดของตนและเขียนตัวอย่าง 1 ข้อ"},
-  {c:13,st:"O",t:"On-target Practice",n:"O: นักเรียนเปิดคอม เข้าจุดแวะที่ 1 เล่นด่านของคาบ 9 ข้อ แล้วกด ซ่อมของฉัน ครูเดินดูและถาม \"What happened? Who is talking? So, what do you say?\""},
-  {c:14,st:"T",t:"Try & Track",n:"T ข้อ 1–2: เปิดแบบทดสอบท้ายคาบในสไลด์ถัดไป นักเรียนทำ 5 ข้อ แล้วทำบัตรเป้าหมาย"},
+  {h:"which1",st:"P",t:"Which one is right? (1–2)",n:"P ข้อ 2: ถาม \"Which one is right? Why?\" ให้นักเรียนอธิบายเหตุผลก่อน แล้วจึงกดปุ่ม Check"},
+  {h:"which2",st:"P",t:"Which one is right? (3–4)",n:"P ข้อ 2: ถาม \"Which one is right? Why?\" ให้นักเรียนอธิบายเหตุผลก่อน แล้วจึงกดปุ่ม Check"},
+  {h:"sort",st:"P",t:"Sort and Find the Rule",n:"P ข้อ 3–4: แจกใบ Pattern Spotlight และบัตรสถานการณ์ 8 ใบ ให้คู่จัดกลุ่มและเขียนกฎเอง (ใช้ตัวจับเวลาได้) แล้วอ่านกฎให้เพื่อนฟัง"},
+  {h:"pattern",st:"P",t:"Pattern Card",n:"P ข้อ 5: เปิดสไลด์นี้หลังนักเรียนอ่านกฎของตนแล้วเท่านั้น กดเปิดทีละแถว ให้นักเรียนเทียบกับกฎของตน"},
+  {h:"myspot",st:"P",t:"My Spot",act:"spotcards",n:"P ข้อ 6: กดปุ่มพิมพ์บัตรจุดผิดรายคน (ด้านบน) แจกบัตร ให้วงจุดของตนและเขียนตัวอย่าง 1 ข้อ"},
+  {h:"otarget",st:"O",t:"On-target Practice",n:"O: นักเรียนเปิดคอม เข้าจุดแวะที่ 1 เล่นด่านของคาบ 9 ข้อ แล้วกด ซ่อมของฉัน ครูเดินดูและถาม \"What happened? Who is talking? So, what do you say?\""},
+  {h:"track",st:"T",t:"Try & Track",n:"T ข้อ 1–2: เปิดแบบทดสอบท้ายคาบในสไลด์ถัดไป นักเรียนทำ 5 ข้อ แล้วทำบัตรเป้าหมาย"},
   {live:"exit",st:"T",t:"Exit Ticket",n:"T ข้อ 1: กดเปิดแบบทดสอบ เมื่อทุกคนทำบัตรเป้าหมายเสร็จแล้วกดปิด"},
-  {c:15,st:"T",t:"Talk with a Partner",n:"T ข้อ 3: ปิดคอมแล้ว ให้คู่หยิบบัตรสถานการณ์ พูดโต้ตอบ 1 คู่ประโยค ครูประเมินด้วยแบบประเมินการพูด"},
-  {c:16,st:"",t:"Well done!",n:"ปิดคาบ ทบทวน Today I can... และบอกว่าคาบหน้าเป็นแผนที่ 2"}
+  {h:"partner",st:"T",t:"Talk with a Partner",n:"T ข้อ 3: ปิดคอมแล้ว กดสุ่มบัตร ให้คู่พูดโต้ตอบ 1 คู่ประโยค ครูประเมินด้วยแบบประเมินการพูด"},
+  {h:"done",st:"",t:"Well done!",n:"ปิดคาบ ทบทวน Today I can... และบอกว่าคาบหน้าเป็นแผนที่ 2"}
  ]
 };
 let SL={n:1,i:0,notes:false};
@@ -2915,9 +3002,9 @@ function slideImg(n,c){return `slides/p${n}/${String(c).padStart(2,"0")}.png`}
 /* ภาพจาก Canva: ใช้ชื่อ 01.png หรือ 1.png ก็ได้ */
 function slideImgErr(el){if(el.dataset.alt&&!el.dataset.tried){el.dataset.tried=1;el.src=el.dataset.alt;return}
   const d=document.createElement("div");d.className="sfall";d.innerHTML=`<b>${el.dataset.t}</b><small>ยังไม่มีไฟล์ภาพสไลด์ (ใส่ไฟล์ภาพไว้ในโฟลเดอร์ slides/p${SL.n}/ ชื่อ 01.png, 02.png ...)</small>`;el.replaceWith(d)}
-function renderSlide(){
+function renderSlide(){hsClear();
   const L=slidesFor(SL.n),s=L[SL.i],o=$("#slideov");if(!o||!s)return;
-  const body=s.live?liveSlide(s.live):`<img class="simg" src="${slideImg(SL.n,s.c)}" alt="${esc(s.t)}" data-alt="slides/p${SL.n}/${s.c}.png" data-t="${esc(s.t)}" onerror="slideImgErr(this)">`;
+  const body=s.h?`<div class="hsw"><div class="hs st-${s.st||"x"}">${hsHead(s)}${HS[s.h]?HS[s.h](s):""}</div></div>`:s.live?liveSlide(s.live):`<img class="simg" src="${slideImg(SL.n,s.c)}" alt="${esc(s.t)}" data-alt="slides/p${SL.n}/${s.c}.png" data-t="${esc(s.t)}" onerror="slideImgErr(this)">`;
   const act=s.act==="spotcards"?`<button class="btn sm" onclick="spotCards()">พิมพ์บัตรจุดผิดรายคน</button>`:"";
   o.innerHTML=`<div class="sbar"><span class="sst ${s.st?"on":""}">${s.st||"·"}</span><b>คาบที่ ${SL.n} · ${esc(s.t)}</b><span class="sp"></span>${act}
     <button class="btn sm ghost" onclick="SL.notes=!SL.notes;renderSlide()">${SL.notes?"ซ่อน":"แสดง"}บันทึกครู (N)</button><button class="btn sm ghost" onclick="slideFull()">เต็มจอ (F)</button><button class="btn sm ghost" onclick="closeSlides()">ออก (Esc)</button></div>
@@ -2947,6 +3034,62 @@ function liveSlide(k){
      <button class="btn ${open?"blue":"gold"}" onclick="slideExit(${!open})">${open?"ปิดแบบทดสอบท้ายคาบ":"เปิดแบบทดสอบท้ายคาบ"}</button></div>`}
   return ""}
 async function slideExit(on){try{const o={exit_open:on};if(on&&curPer()!==SL.n)o.cur_period=SL.n;const c=await call("setClass",TPIN,o);CFG=Object.assign(CFG,c);renderSlide()}catch(e){alertBox(e)}}
+
+/* ===== สไลด์ HTML (แผนที่ 1) — วาดบนเว็บ ไม่ต้องใช้ภาพจาก Canva · ผืนสไลด์ 1280×720 ย่อขยายตามจอ ===== */
+const STAGE_NAME={S:"See the Situation",P:"Pattern Spotlight",O:"On-target Practice",T:"Try & Track"};
+let HST=[];function hsClear(){HST.forEach(clearInterval);HST=[]}
+function hsFit(){const w=$("#slideov .hsw");if(!w)return;const st=w.parentElement,k=Math.min(st.clientWidth/1280,st.clientHeight/720);w.style.setProperty("--k",k.toFixed(4));w.style.width=Math.floor(1280*k)+"px";w.style.height=Math.floor(720*k)+"px"}
+window.addEventListener("resize",()=>{if($("#slideov .hsw"))hsFit()});
+{const __rs=renderSlide;renderSlide=function(){__rs();hsFit()}}
+function hsHead(s){return s.st?`<div class="hhead"><span class="hchip">${s.st}</span><span class="hstage">${STAGE_NAME[s.st]}</span><span class="hplan">Plan 1 · Talk Town</span></div>`:""}
+function hsSay(t){try{speak(t,.85)}catch(e){}}
+function hsReveal(btn,sel){const r=btn.closest(".hs").querySelectorAll(sel);r.forEach(x=>x.classList.add("on"));btn.classList.add("used");btn.disabled=true}
+function hsTimer(btn,sec){const b=btn.closest(".htimer"),o=b.querySelector(".tt2");let t=sec;const show=()=>{o.textContent=t>=60?Math.floor(t/60)+":"+String(t%60).padStart(2,"0"):String(t)};hsClear();show();b.classList.add("run");b.classList.remove("end");
+  const id=setInterval(()=>{t--;show();if(t<=0){clearInterval(id);b.classList.remove("run");b.classList.add("end");o.textContent="Time's up!"}},1000);HST.push(id)}
+const TIMER=(list,lab)=>`<div class="htimer"><span class="tl">${lab||"Timer"}</span>${list.map(([s,l])=>`<button onclick="hsTimer(this,${s})">${l}</button>`).join("")}<b class="tt2"></b></div>`;
+/* นาฬิกา */
+function clockSVG(h,sky){const a=(h%12)*30,r=a*Math.PI/180;const hx=60+26*Math.sin(r),hy=60-26*Math.cos(r);
+  const ticks=[...Array(12)].map((_,i)=>{const q=i*30*Math.PI/180;return `<line x1="${60+40*Math.sin(q)}" y1="${60-40*Math.cos(q)}" x2="${60+45*Math.sin(q)}" y2="${60-45*Math.cos(q)}" stroke="#3B2A1A" stroke-width="${i%3?2:4}" stroke-linecap="round"/>`}).join("");
+  return `<svg viewBox="0 0 120 120" width="150" height="150" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="#fff" stroke="${sky}" stroke-width="8"/>${ticks}<line x1="60" y1="60" x2="${hx}" y2="${hy}" stroke="#3B2A1A" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="60" x2="60" y2="20" stroke="#C8553D" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="60" r="5" fill="#3B2A1A"/></svg>`}
+const HSKY={morning:["#FFE08A","#FFF6D6","☀"],afternoon:["#8EC9FF","#E3F2FF","☀"],evening:["#FF9F6B","#FFE2CF","◒"],night:["#2B3A67","#C9D2F0","☾"]};
+const HS={
+ title:()=>`<div class="htitle"><div class="hsun"></div><div class="hwave"></div>
+   <div class="ht-l"><span class="hkicker">Spot &amp; Fix · Plan 1 · Talk Town · Grade 6</span><h1>Greetings &amp;<br>Polite Replies</h1><p class="hmotto">Spot it. Fix it.</p></div>
+   <div class="ht-r"><div class="hbub big">Good morning, class!</div>${kruSVG("happy",300)}</div>
+   <div class="hcrew">${CHAR_KEYS.map(k=>charSVG(k,"happy",92)).join("")}</div></div>`,
+ goals:()=>`<div class="hbody two"><div class="hcard ind"><h3>ตัวชี้วัด</h3><p><b>ต 1.2 ป.6/1</b> พูด/เขียนโต้ตอบในการสื่อสารระหว่างบุคคล</p><p><b>ต 2.1 ป.6/1</b> ใช้ถ้อยคำ น้ำเสียง และกิริยาท่าทางอย่างสุภาพเหมาะสม ตามมารยาทสังคมและวัฒนธรรมของเจ้าของภาษา</p></div>
+   <div class="hcard can"><h2>Today I can…</h2><ul class="hcheck"><li>choose the right words to <b>greet</b>, <b>thank</b>, <b>say sorry</b> and <b>say goodbye</b>.</li><li>reply politely to a friend.</li><li>check my goal and set a new goal.</li></ul></div></div>`,
+ thanks:()=>`<div class="hbody scene"><div class="hactor">${kruSVG("happy",260)}<div class="hbub">Thank you!</div></div>
+   <div class="hq"><h1>What do you say now?</h1><p class="hth">คุณครูพูดว่า Thank you! เราจะตอบว่าอะไร</p><button class="hbtn" onclick="hsReveal(this,'.hans')">Show the answer</button></div>
+   <div class="hactor r">${charSVG("elephant","happy",230)}<div class="hbub ans hans">You're welcome. 😊</div></div></div>`,
+ time:()=>`<div class="hbody"><h2 class="hh2">Point and say. <small>ดูนาฬิกาแล้วพูดว่าเป็นช่วงเวลาไหน · กดการ์ดเพื่อเปิดคำ</small></h2><div class="hclocks">${[["8:00",8,"morning"],["2:00",2,"afternoon"],["6:00",6,"evening"],["9:00",9,"night"]].map(([t,h,w])=>{const k=HSKY[w];
+   return `<button class="hclock" style="--sky:${k[0]};--sky2:${k[1]}" onclick="this.classList.add('on');hsSay('Good ${w==="night"?"night":w}')"><span class="hic">${k[2]}</span>${clockSVG(h,k[0])}<b class="htm">${t}</b><span class="hword">${w}</span><span class="hgreet">Good ${w==="night"?"night":w}!</span></button>`}).join("")}</div></div>`,
+ say:()=>`<div class="hbody"><div class="hsits">${[["🏫","It's 8 a.m. You meet your teacher.","Good morning, teacher."],["⏰","You are late for class.","I'm sorry I'm late."]].map(([i,q,a],n)=>`<div class="hsit"><span class="hno">${n+1}</span><span class="hico">${i}</span><p>${q}</p><h3>What do you say?</h3><div class="hmodel">${a}</div></div>`).join("")}</div>
+   <div class="hrow">${TIMER([[5,"Think 5s"],[10,"10s"]],"Think → Say")}<button class="hbtn ghost" onclick="hsReveal(this,'.hmodel')">Show model answers</button></div></div>`,
+ which1:()=>hsWhich([[1,"A: Here is your pencil.",["B: You're welcome.","B: Thank you."],1,"A gives you something → you say Thank you."],[2,"You step on your friend's foot.",["Thank you.","I'm sorry."],1,"You make a mistake → you say I'm sorry."]]),
+ which2:()=>hsWhich([[3,"It's 9 p.m. You go to bed. You say to your mom:",["Good morning.","Good night."],1,"9 p.m. + going to bed → Good night."],[4,"A: Sorry, I broke your ruler.",["B: You're welcome.","B: That's all right."],1,"Someone says sorry → you reply That's all right."]]),
+ sort:()=>`<div class="hbody"><p class="hlead">Pair work: Put the 8 situation cards in the right group. Then write your rule.</p>
+   <div class="hgroups">${[["👋","Greeting","#2B6CB0"],["🎁","Thanking","#5E9A2C"],["🙏","Saying sorry","#C8553D"],["🚪","Saying goodbye","#C98F00"]].map(([i,g,c])=>`<div class="hgrp" style="--gc:${c}"><span>${i}</span><b>${g}</b><i></i><i></i></div>`).join("")}</div>
+   <div class="hrule">When someone <u></u>, I say <u></u>.<br>They reply <u></u>.</div>
+   <div class="hrow">${TIMER([[180,"3 min"],[300,"5 min"]],"Pair time")}</div></div>`,
+ pattern:()=>`<div class="hbody"><table class="hpat"><thead><tr><th>Situation</th><th>I say</th><th>They reply</th></tr></thead><tbody>
+   ${[["👋","Meet someone (time of day)","Good morning. / Good afternoon. / Good evening.","Good morning. / Good afternoon. / Good evening."],["🎁","Someone helps or gives me something","Thank you.","You're welcome."],["🙏","I make a mistake","I'm sorry.","That's all right. / Never mind."],["🚪","I leave","Goodbye. / See you tomorrow. / Good night.","Goodbye. / See you."]].map(([i,a,b,c])=>`<tr class="prow"><td><span>${i}</span>${a}</td><td>${b}</td><td>${c}</td></tr>`).join("")}</tbody></table>
+   <div class="hrow"><button class="hbtn" onclick="const r=[...this.closest('.hs').querySelectorAll('.prow:not(.on)')];if(r[0])r[0].classList.add('on');if(r.length<=1){this.disabled=true;this.classList.add('used')}">Show next row</button><span class="hnote">เปิดหลังนักเรียนอ่านกฎของตัวเองแล้ว</span></div></div>`,
+ myspot:()=>hsSteps([["🃏","Look at your spot card."],["⭕","Circle your spot on the Pattern Spotlight sheet."],["✏️","Write one example for your spot."],["🤝","Help your partner."]]),
+ otarget:()=>hsSteps([["💻","Open your computer."],["🎯","Play the lesson stage: <b>9 questions</b>."],["🔧","Play <b>My Fix</b>: 4 questions (or Challenge)."],["⏳","Read first. Answer after <b>3 seconds</b>."]],"เดินดูและถาม: What happened? Who is talking? So, what do you say?"),
+ track:()=>hsSteps([["📝","Exit ticket: <b>5 questions</b>, one try."],["🎯","Goal card: check your goal and set a new goal."],["📕","Close your computer."],["🗣️","Talk with a partner."]]),
+ partner:()=>`<div class="hbody"><div class="hpcards">${PCARDS.map((c,i)=>`<div class="hpc" data-i="${i}"><span>${c[0]}</span><p>${c[1]}</p></div>`).join("")}</div>
+   <div class="hrow"><button class="hbtn" onclick="hsPick(this)">🎲 Pick a card</button><span class="hmotto2">Take turns. Speak politely. Reply kindly.</span></div></div>`,
+ done:()=>`<div class="hdone"><div class="hconf">${[...Array(36)].map((_,i)=>`<i style="--x:${(i*37)%100}%;--d:${(i%7)*.35}s;--c:${["#F2B705","#7CB342","#2B6CB0","#C8553D","#FF9F6B"][i%5]}"></i>`).join("")}</div>
+   <div class="hd-l">${kruSVG("happy",240)}</div><div class="hd-r"><h1>Well done!</h1><p class="hsee">See you next time.</p>
+   <div class="hcard can"><h3>Today I can</h3><p class="hbig">greet · thank · say sorry · say goodbye</p></div><p class="hnext">Next: <b>Plan 2</b> at Talk Town ⛵</p></div></div>`
+};
+const PCARDS=[["🏫","It's 7:30 a.m. You meet your teacher at school."],["📏","Your friend gives you a ruler."],["💥","You bump into your friend in the hall."],["✏️","Your friend says, \"Sorry, I lost your eraser.\""],["🎨","Your friend says, \"Your picture is beautiful!\""],["🏠","It's time to go home. You say goodbye to your friend."]];
+function hsWhich(qs){return `<div class="hbody"><div class="hwhich">${qs.map(([n,q,opts,ok,why])=>`<div class="hwq"><div class="hwqq"><span class="hno">${n}</span>${q}</div><div class="hopts">${opts.map((o,i)=>`<button class="hopt ${i===ok?"ok":"no"}" onclick="this.parentElement.querySelectorAll('.hopt').forEach(x=>x.classList.remove('pick'));this.classList.add('pick')">${o}<em>${i===ok?"✓":"✗"}</em></button>`).join("")}</div><p class="hwhy">${why}</p></div>`).join("")}</div>
+  <div class="hrow"><span class="hask">Which one is right? <b>Why?</b></span><button class="hbtn" onclick="this.closest('.hs').classList.add('checked');this.disabled=true;this.classList.add('used')">Check ✓</button></div></div>`}
+function hsSteps(list,tip){return `<div class="hbody"><div class="hsteps">${list.map(([i,t],n)=>`<div class="hstep" style="--n:${n}"><span class="hsn">${n+1}</span><span class="hsi">${i}</span><p>${t}</p></div>`).join("")}</div>${tip?`<p class="hnote">${tip}</p>`:""}</div>`}
+function hsPick(btn){const cs=[...btn.closest(".hs").querySelectorAll(".hpc")];cs.forEach(c=>c.classList.remove("pick","dim"));let k=0,n=12+Math.floor(Math.random()*cs.length);btn.disabled=true;
+  const id=setInterval(()=>{cs.forEach(c=>c.classList.remove("hl"));cs[k%cs.length].classList.add("hl");k++;if(k>n){clearInterval(id);const w=cs[(k-1)%cs.length];cs.forEach(c=>{c.classList.remove("hl");if(c!==w)c.classList.add("dim")});w.classList.add("pick");btn.disabled=false}},110);HST.push(id)}
 
 boot();
 </script>
